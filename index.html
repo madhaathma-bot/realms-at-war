@@ -383,6 +383,25 @@ body{overflow-x:hidden;overflow-y:auto;background:radial-gradient(ellipse at 50%
   #cinema .endturn{font-size:10px!important;padding:6px 10px!important}
 }
 
+
+/* v1.7 mobile card sizing + action-button spacing */
+#cinema .cards-zone .card-row{align-items:stretch;gap:6px}
+#cinema .cards-zone .card{min-width:0;min-height:112px;height:auto;padding:5px;border-radius:8px;display:flex;flex-direction:column;justify-content:flex-start;gap:3px;overflow:hidden}
+#cinema .cards-zone .card .art{height:34px;min-height:30px;margin:0 0 2px;font-size:21px;flex:0 0 auto}
+#cinema .cards-zone .card .type{font-size:6.5px;line-height:1.1;white-space:normal}
+#cinema .cards-zone .card .name{font-size:9px;line-height:1.1;min-height:0}
+#cinema .cards-zone .card .desc{font-size:7px;line-height:1.15;overflow-wrap:anywhere}
+#cinema .cards-zone .card .cost{font-size:7px;line-height:1.1}
+#cinema .cards-zone .card-actions{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:auto;padding-top:3px;min-width:0}
+#cinema .cards-zone .card-actions button{display:flex;align-items:center;justify-content:center;min-width:0;min-height:25px;padding:3px 1px;font-size:6.5px;line-height:1.05;white-space:normal;overflow-wrap:anywhere;border-radius:5px}
+@media(max-width:760px){
+ #cinema .cards-zone .cards{max-height:none;overflow:visible;gap:5px}
+ #cinema .cards-zone .card-row{justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 2px 5px;scroll-snap-type:x proximity}
+ #cinema .cards-zone .card-row .card{flex:0 0 92px;max-width:92px;min-height:112px;scroll-snap-align:start}
+ #cinema .cards-zone .card .art{height:32px;min-height:28px;font-size:19px}
+ #cinema .cards-zone .card-actions button{font-size:6px;min-height:24px}
+}
+
 </style></head><body><div class="wrap"><header class="top"><div><div class="brand">REALMS AT WAR</div><div class="sub">A STRATEGIC DUEL IN A FANTASY AGE</div></div><div class="pill" id="chapter">CHAPTER I</div></header>
 <div class="status turn-status"><div class="stat"><b>Current turn</b><span id="turn">—</span></div></div>
 <div id="cinema"></div><div class="boardhead"><h2 id="boardtitle">AVAILABLE CHAPTER CARDS</h2><span class="small" id="remaining"></span></div><div class="cards" id="cards"></div><div class="turnbar"><span id="turnprompt">Choose one available card to begin.</span><button class="btn endturn" id="endturn" onclick="endTurn()" disabled>END TURN →</button></div>

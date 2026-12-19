@@ -151,19 +151,19 @@ body{background:radial-gradient(ellipse at 50% -10%,#36506b 0,#15283b 42%,#080f1
 
 
 /* v1.2 — Three.js / WebGL tabletop renderer */
-#realmZone{padding:0!important;min-height:390px!important;background:#111923 url('realms_board_3d.jpg') center/cover no-repeat!important}
+#realmZone{padding:0!important;min-height:470px!important;background:#111923 url('realms_board_3d.jpg') center/cover no-repeat!important}
 #realmZone>.boardhead,#realmZone>.landmark-key{position:absolute;z-index:3;left:10px;right:10px;pointer-events:none}
 #realmZone>.boardhead{top:8px!important;margin:0!important;width:max-content;max-width:calc(100% - 20px);opacity:.94}
 #realmZone>.landmark-key{bottom:7px;margin:0!important;width:max-content;max-width:calc(100% - 20px);font-size:8px}
 #realm3d{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;touch-action:pan-y}
-#realmZone>.map{position:absolute!important;z-index:2;inset:42px 12px 32px;margin:0!important;padding:0!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr));gap:5px!important;pointer-events:none}
-#realmZone .region{min-height:0!important;padding:3px!important;justify-content:flex-end!important;gap:2px!important;background:linear-gradient(180deg,#07111b00,#07111b6e)!important;border:1px solid #f1d28c44!important;box-shadow:0 3px 8px #0004!important;backdrop-filter:none!important;transform:none!important;pointer-events:none}
-#realmZone .region:before,#realmZone .region .realm-art,#realmZone .region strong,#realmZone .region .landmark{display:none!important}
+#realmZone>.map{position:absolute!important;z-index:2;inset:0;margin:0!important;padding:0!important;display:block!important;pointer-events:none}
+#realmZone .region{position:absolute;min-height:0!important;width:19%!important;height:auto!important;padding:4px 3px!important;justify-content:center!important;gap:2px!important;background:linear-gradient(180deg,#081522d9,#101d2bd9)!important;border:1px solid #e4c477!important;border-radius:6px!important;box-shadow:0 3px 8px #0008!important;backdrop-filter:blur(3px)!important;transform:none!important;pointer-events:none;text-align:center}
+#realmZone .region:before,#realmZone .region .realm-art,#realmZone .region .landmark{display:none!important}#realmZone .region strong{display:block!important;font: bold 9px Georgia!important;color:#f5d995!important;line-height:1.15!important}
 #realmZone .region .pieces,#realmZone .region .owner,#realmZone .region .small{font-size:8px!important;line-height:1.15!important;text-shadow:0 1px 3px #000!important;color:#fff!important}
 #realmZone .region .owner{background:#07111bd9!important;border:1px solid #d6b66b88!important;width:max-content;max-width:100%;margin:auto;padding:2px 4px!important}
-#realmZone .region:nth-child(7){grid-column:2}
+#realmZone .region:nth-child(1){left:8%;top:22%}#realmZone .region:nth-child(2){left:29%;top:13%}#realmZone .region:nth-child(3){left:58%;top:13%}#realmZone .region:nth-child(4){left:8%;top:56%}#realmZone .region:nth-child(5){left:39%;top:48%}#realmZone .region:nth-child(6){left:72%;top:49%}#realmZone .region:nth-child(7){left:69%;top:76%}
 .webgl-note{position:absolute;z-index:4;right:8px;top:8px;padding:4px 7px;border-radius:8px;background:#07111bc9;color:#e9d18b;font:8px system-ui;letter-spacing:.5px;pointer-events:none}
-@media(max-width:760px){#realmZone{min-height:300px!important}#realmZone>.map{inset:34px 5px 28px;gap:3px!important}#realmZone .region .pieces,#realmZone .region .owner,#realmZone .region .small{font-size:6px!important}#realmZone>.landmark-key{font-size:6px;bottom:4px}#realmZone>.boardhead{top:4px!important}}
+@media(max-width:760px){#realmZone{min-height:390px!important}#realmZone .region{width:22%!important;padding:3px 2px!important}#realmZone .region strong{font-size:7px!important}#realmZone .region .pieces,#realmZone .region .owner,#realmZone .region .small{font-size:6px!important}#realmZone>.landmark-key{font-size:6px;bottom:4px}#realmZone>.boardhead{top:4px!important}}
 
 </style></head><body><div class="wrap"><header class="top"><div><div class="brand">REALMS AT WAR</div><div class="sub">A STRATEGIC DUEL IN A FANTASY AGE</div></div><div class="pill" id="chapter">CHAPTER I</div></header>
 <div class="status turn-status"><div class="stat"><b>Current turn</b><span id="turn">—</span></div></div>
@@ -259,7 +259,7 @@ $('help').onclick=()=>$('info').classList.remove('hidden');$('restart').onclick=
  try{
   const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
   const scene=new THREE.Scene();scene.background=new THREE.Color(0x101923);
-  const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,7.9,9.7);camera.lookAt(0,0,0);
+  const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,12.2,7.6);camera.lookAt(0,0,0);
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;
@@ -267,16 +267,16 @@ $('help').onclick=()=>$('info').classList.remove('hidden');$('restart').onclick=
   const key=new THREE.DirectionalLight(0xffe0a0,3.1);key.position.set(-3,8,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
   const fill=new THREE.PointLight(0x5b9ed8,24,18);fill.position.set(5,4,-3);scene.add(fill);
   const baseMat=new THREE.MeshStandardMaterial({color:0x342117,roughness:.58,metalness:.24});
-  const base=new THREE.Mesh(new THREE.BoxGeometry(12.8,.48,4.45),baseMat);base.position.y=-.3;base.receiveShadow=true;base.castShadow=true;scene.add(base);
+  const base=new THREE.Mesh(new THREE.BoxGeometry(12.2,.48,8.25),baseMat);base.position.y=-.3;base.receiveShadow=true;base.castShadow=true;scene.add(base);
   const gold=new THREE.MeshStandardMaterial({color:0xb68a43,metalness:.82,roughness:.25});
   function rail(w,h,d,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),gold);m.position.set(x,y,z);m.castShadow=true;scene.add(m);}
-  rail(12.95,.12,.12,0,-.02,2.2);rail(12.95,.12,.12,0,-.02,-2.2);rail(.12,.12,4.35,-6.38,-.02,0);rail(.12,.12,4.35,6.38,-.02,0);
+  rail(12.35,.12,.12,0,-.02,4.08);rail(12.35,.12,.12,0,-.02,-4.08);rail(.12,.12,8.1,-6.08,-.02,0);rail(.12,.12,8.1,6.08,-.02,0);
   const loader=new THREE.TextureLoader();
   const texture=await new Promise((resolve,reject)=>loader.load('realms_board_3d.jpg',resolve,undefined,reject));texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=renderer.capabilities.getMaxAnisotropy();
-  const board=new THREE.Mesh(new THREE.PlaneGeometry(12.55,3.83),new THREE.MeshStandardMaterial({map:texture,roughness:.78,metalness:.04}));board.rotation.x=-Math.PI/2;board.position.y=-.045;board.receiveShadow=true;scene.add(board);
+  const board=new THREE.Mesh(new THREE.PlaneGeometry(11.95,7.97),new THREE.MeshStandardMaterial({map:texture,roughness:.78,metalness:.04}));board.rotation.x=-Math.PI/2;board.position.y=-.045;board.receiveShadow=true;scene.add(board);
   // Raised physical game pieces sit above the printed terrain and respond to game-state updates.
   const markers=[];
-  const places=[[-4.7,-1.05],[-1.55,-1.12],[3.9,-1.05],[-4.35,.65],[0,.55],[3.7,.7],[-1.6,1.35]];
+  const places=[[-4.4,-2.1],[-1.8,-2.7],[2.2,-2.7],[-4.4,1.1],[0,.2],[4.0,.3],[3.2,2.8]];
   for(let i=0;i<7;i++){
    const group=new THREE.Group();group.position.set(places[i][0],.08,places[i][1]);scene.add(group);
    const plinth=new THREE.Mesh(new THREE.CylinderGeometry(.18,.23,.11,20),gold);plinth.position.y=.08;plinth.castShadow=true;group.add(plinth);

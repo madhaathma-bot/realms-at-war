@@ -28,17 +28,27 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: |
+            platform-tools
+            platforms;android-35
+            build-tools;35.0.0
+          accept-android-sdk-licenses: true
 
-      - name: Prepare web app
+      - name: Prepare web application
         run: |
-          mkdir www
+          mkdir -p www
           cp index.html www/
-          cp realms_board_3d.jpg www/ || true
+          if [ -f realms_board_3d.jpg ]; then
+            cp realms_board_3d.jpg www/
+          fi
           npm init -y
           npm install @capacitor/core@6 @capacitor/android@6
           npm install -D @capacitor/cli@6
           npx cap init "Realms at War" com.realmsatwar.game --web-dir=www
-          npx cap add android
+
+      - name: Add Android platform
+        run: npx cap add android
 
       - name: Build APK
         run: |

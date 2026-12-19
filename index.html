@@ -347,6 +347,42 @@ body{overflow-x:hidden;overflow-y:auto;background:radial-gradient(ellipse at 50%
  #cinema .cards-zone .cards{max-height:120px}
 }
 
+
+/* v1.6 — portrait mobile layout correction: keep the board landscape and compact */
+@media (orientation:portrait){
+  .wrap{max-width:100%;padding:7px 8px 24px}
+  #cinema{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:auto auto auto auto!important;gap:7px!important;height:auto!important;min-height:0!important;align-items:stretch!important}
+  #cinema .quest{grid-column:1/3!important;grid-row:1!important;min-height:66px!important;padding:8px 12px!important}
+  #freeHero,#shadowHero{grid-row:2!important;min-height:92px!important;height:92px!important;padding:6px 8px!important;display:grid!important;grid-template-columns:32px 1fr!important;grid-template-rows:auto auto auto!important;align-content:center!important;gap:3px!important;text-align:left!important;justify-items:start!important;transform:none!important;animation:none!important}
+  #freeHero{grid-column:1!important}#shadowHero{grid-column:2!important}
+  #cinema .player-figure{display:none!important}
+  #cinema .player-emblem{grid-column:1!important;grid-row:1/4!important;font-size:22px!important;align-self:center!important}
+  #cinema .player-name{grid-column:2!important;font-size:9px!important;letter-spacing:.2px!important}
+  #cinema .player-stat{grid-column:2!important;font-size:8px!important;line-height:1.15!important}
+  #cinema .player-stat strong{font-size:13px!important}
+  #cinema .player-side-allies{grid-column:2!important;font-size:7px!important;line-height:1.1!important;padding:0!important;border:0!important}
+  #realmZone{grid-column:1/3!important;grid-row:3!important;width:100%!important;min-height:0!important;height:auto!important;aspect-ratio:3/2!important;padding:0!important;overflow:hidden!important;background-size:100% 100%!important;transform:none!important}
+  #realm3d{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+  #realmZone>.boardhead{top:5px!important;left:6px!important;padding:3px 6px!important}
+  #realmZone>.boardhead h2{font-size:8px!important}
+  #realmZone>.landmark-key{bottom:4px!important;left:6px!important;padding:3px 5px!important;font-size:6px!important}
+  #realmZone .region{width:19%!important;padding:3px 2px!important;border-radius:5px!important;gap:1px!important}
+  #realmZone .region strong{font-size:clamp(7px,1.5vw,10px)!important}
+  #realmZone .region .pieces,#realmZone .region .owner,#realmZone .region .small{font-size:clamp(6px,1.1vw,8px)!important}
+  #cinema .cards-zone{grid-column:1/3!important;grid-row:4!important;min-height:0!important;padding:8px 7px 9px!important;border-radius:13px!important}
+  #cinema .cards-zone .cards{grid-template-rows:repeat(3,auto)!important;gap:6px!important;max-height:none!important;overflow:visible!important}
+  #cinema .cards-zone .card-row{justify-content:flex-start!important;overflow-x:auto!important;scroll-snap-type:x proximity!important;padding:3px 2px 7px!important;gap:6px!important}
+  #cinema .cards-zone .card-row .card{flex:0 0 104px!important;max-width:104px!important;min-height:128px!important;padding:5px!important;scroll-snap-align:center!important}
+  #cinema .cards-zone .card .art{height:46px!important;min-height:42px!important;font-size:26px!important}
+  #cinema .cards-zone .card .type{font-size:7px!important}
+  #cinema .cards-zone .card .name{font-size:10px!important}
+  #cinema .cards-zone .card .desc{font-size:7px!important}
+  #cinema .cards-zone .card .cost{font-size:8px!important}
+  #cinema .cards-zone .card-actions button{font-size:7px!important;padding:4px 2px!important}
+  #cinema .turnbar{font-size:9px!important;gap:5px!important}
+  #cinema .endturn{font-size:10px!important;padding:6px 10px!important}
+}
+
 </style></head><body><div class="wrap"><header class="top"><div><div class="brand">REALMS AT WAR</div><div class="sub">A STRATEGIC DUEL IN A FANTASY AGE</div></div><div class="pill" id="chapter">CHAPTER I</div></header>
 <div class="status turn-status"><div class="stat"><b>Current turn</b><span id="turn">—</span></div></div>
 <div id="cinema"></div><div class="boardhead"><h2 id="boardtitle">AVAILABLE CHAPTER CARDS</h2><span class="small" id="remaining"></span></div><div class="cards" id="cards"></div><div class="turnbar"><span id="turnprompt">Choose one available card to begin.</span><button class="btn endturn" id="endturn" onclick="endTurn()" disabled>END TURN →</button></div>
